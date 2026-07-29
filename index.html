@@ -1482,6 +1482,123 @@ a.detail:hover {
   letter-spacing: 0.02em;
 }
 
+/* ---------- about ---------- */
+.about {
+  background: var(--bg-alt);
+  border-block: 1px solid var(--line-soft);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.portrait {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--deep-bg);
+  color: var(--deep-fg);
+  aspect-ratio: 4 / 5;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(63, 190, 203, 0.07) 0,
+    rgba(63, 190, 203, 0.07) 1px,
+    transparent 1px,
+    transparent 34px
+  );
+  pointer-events: none;
+}
+
+.portrait-mark {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(5rem, 9vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--deep-accent);
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-top: 1px solid var(--deep-line);
+  padding-top: 0.85rem;
+}
+
+.portrait figcaption b {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+.portrait figcaption span {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: var(--t-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep-muted);
+}
+
+.portrait-img {
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 40rem;
+}
+
+.about-bio p {
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+.about-bio p:first-child {
+  color: var(--fg);
+  font-size: var(--t-lede);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 18rem;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1497,6 +1614,7 @@ a.detail:hover {
     <a href="#range">Range</a>
     <a href="#practice">Practice</a>
     <a href="#approach">Approach</a>
+    <a href="#about">About</a>
     <a href="#faq">FAQ</a>
     <a href="#survey">Mark up a site</a>
     <a href="#contact">Contact</a>
@@ -1743,6 +1861,51 @@ a.detail:hover {
           <p>Consultee responses, queries and conditions handled through to the decision. The job finishes when it&rsquo;s consented, not when the report is issued.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+
+  <section class="band about" id="about">
+    <div class="shell about-grid">
+      <!-- PLACEHOLDER PORTRAIT: replace the .portrait block with
+           <img class="portrait-img" src="helen.jpg" alt="Helen Martin"> when a photograph exists -->
+      <figure class="portrait reveal" aria-label="Helen Martin monogram">
+        <span class="portrait-mark" aria-hidden="true">HM</span>
+        <figcaption>
+          <b>Helen Martin</b>
+          <span>C.WEM &middot; Chartered Water &amp; Environmental Manager</span>
+        </figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <div class="band-head reveal d1">
+          <p class="label">The consultant behind Nimbus</p>
+          <h2>One name on the work, <em>start to finish.</em></h2>
+        </div>
+        <!-- PLACEHOLDER BIO: generic but factual. Swap for Helen's own account -
+             career history, named roles, sectors, and anything she wants said. -->
+        <div class="about-bio reveal d2">
+          <p>
+            Helen Martin is a Chartered Water and Environmental Manager (CIWEM) with
+            thirty years in flood and water management &mdash; modelling catchments,
+            assessing defences, planning for drought, and taking schemes through
+            Environment Agency permitting and the planning process.
+          </p>
+          <p>
+            Her work sits where technical evidence meets regulation: building the
+            hydrology and hydraulics a decision rests on, then making the case to the
+            people who decide &mdash; permitting officers, planning committees and
+            inspectors. Commissions run from strategic work for water companies and
+            local authorities to a single conversation with a landowner about a
+            flood map that looks wrong.
+          </p>
+          <p>
+            Nimbus Consulting is her independent practice: one consultant, without
+            hand-offs, working UK-wide. The person who scopes the job is the person
+            who does the work and stands behind it at determination.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
