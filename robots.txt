@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nimbusconsulting.co.uk/sitemap.xml
